@@ -31,7 +31,7 @@ Yerel test sonucu **17/17 başarılı**. Gemini 3.5 Flash-Lite ile yapılan ger�
 ## Teslim
 
 - [Canlı uygulama](https://niyet-tuvali-eta.vercel.app/)
-- YouTube demo bağlantısı yükleme tamamlanınca eklenecek.
+- [YouTube demo videosu](https://youtu.be/KVywla_e0QA)
 
 ### Boş tuval
 
