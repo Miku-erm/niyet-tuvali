@@ -1,0 +1,122 @@
+[
+  {
+    "intent": "Bir not ekle: cuma günü raporun taslağını oku.",
+    "expected": {
+      "type": "note",
+      "title": "Rapor notu",
+      "content": "Cuma günü raporun taslağını oku."
+    }
+  },
+  {
+    "intent": "Alışveriş listesi oluştur: ekmek, süt ve elma.",
+    "expected": {
+      "type": "todo",
+      "title": "Alışveriş",
+      "items": [
+        {
+          "label": "Ekmek",
+          "done": false
+        },
+        {
+          "label": "Süt",
+          "done": false
+        },
+        {
+          "label": "Elma",
+          "done": false
+        }
+      ]
+    }
+  },
+  {
+    "intent": "15 Ocak 2027 saat 09.00 İstanbul saatiyle final sınavı için geri sayım koy.",
+    "expected": {
+      "type": "countdown",
+      "title": "Final sınavı",
+      "target": "2027-01-15T09:00:00+03:00",
+      "progress": false
+    }
+  },
+  {
+    "intent": "https://github.com adresini GitHub adıyla ekle.",
+    "expected": {
+      "type": "link",
+      "title": "GitHub",
+      "url": "https://github.com/"
+    }
+  },
+  {
+    "intent": "İstanbul için canlı bir saat istiyorum.",
+    "expected": {
+      "type": "clock",
+      "title": "İstanbul",
+      "timeZone": "Europe/Istanbul"
+    }
+  },
+  {
+    "intent": "Bu geri sayıma ilerleme çubuğu ekle.",
+    "current": {
+      "type": "countdown",
+      "title": "Final sınavı",
+      "target": "2027-01-15T06:00:00.000Z",
+      "progress": false
+    },
+    "expected": {
+      "type": "countdown",
+      "title": "Final sınavı",
+      "target": "2027-01-15T06:00:00.000Z",
+      "progress": true
+    }
+  },
+  {
+    "intent": "Mevcut listeme kahve öğesini de ekle.",
+    "current": {
+      "type": "todo",
+      "title": "Alışveriş",
+      "items": [
+        {
+          "label": "Süt",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "type": "todo",
+      "title": "Alışveriş",
+      "items": [
+        {
+          "label": "Süt",
+          "done": true
+        },
+        {
+          "label": "Kahve",
+          "done": false
+        }
+      ]
+    }
+  },
+  {
+    "intent": "Londra'nın yerel saatini göster.",
+    "expected": {
+      "type": "clock",
+      "title": "Londra",
+      "timeZone": "Europe/London"
+    }
+  },
+  {
+    "intent": "Ders kaynakları adlı bir bağlantı kutusu ekle. Adres https://example.org/notes",
+    "expected": {
+      "type": "link",
+      "title": "Ders kaynakları",
+      "url": "https://example.org/notes"
+    }
+  },
+  {
+    "intent": "Kısa hatırlatma yaz: Deniz'e sunumu gönder.",
+    "expected": {
+      "type": "note",
+      "title": "Hatırlatma",
+      "content": "Deniz'e sunumu gönder."
+    }
+  }
+]

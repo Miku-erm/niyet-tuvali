@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9eee5">
+  <title>Niyet Tuvali</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main id="auth-view" class="auth-view">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Niyet Tuvali</span>
+      </div>
+      <h1 id="auth-title">Kendi alanını kur.</h1>
+      <p class="auth-intro">İhtiyacını yaz, kutuyu önizle ve tuvaline sabitle.</p>
+      <div class="auth-tabs" aria-label="Hesap işlemi">
+        <button type="button" id="login-mode" aria-pressed="true">Giriş yap</button>
+        <button type="button" id="register-mode" aria-pressed="false">Hesap oluştur</button>
+      </div>
+      <form id="auth-form">
+        <label for="username">Kullanıcı adı</label>
+        <input id="username" name="username" autocomplete="username" maxlength="30" required placeholder="Kullanıcı adın">
+        <label for="password">Parola</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="96" required placeholder="En az 8 karakter">
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary" id="auth-submit">Giriş yap</button>
+      </form>
+      <p class="local-note">Bu uygulamadaki hesabın ve tuvalin bu tarayıcıda saklanır.</p>
+    </section>
+    <div class="auth-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+  </main>
+
+  <div id="workspace" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Niyet Tuvali</span>
+      </div>
+      <div class="profile">
+        <span id="avatar" class="avatar" aria-hidden="true"></span>
+        <span id="account-name"></span>
+        <button type="button" id="logout" class="secondary">Çıkış</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-panel" aria-labelledby="canvas-title">
+        <header class="canvas-heading">
+          <div><h1 id="canvas-title">Tuvalim</h1><p id="widget-count">0 kutu</p></div>
+        </header>
+        <div class="board-scroll">
+          <div class="board" id="board" data-empty="true" aria-label="Sabitlediğin kutular">
+            <div class="empty-state" id="empty">
+              <span class="empty-icon" aria-hidden="true">+</span>
+              <strong>Tuvalin boş.</strong>
+              <span>İlk kutunu eklemek için bir istek yaz.</span>
+            </div>
+          </div>
+        </div>
+        <p id="board-status" class="board-status" role="status"></p>
+      </section>
+
+      <aside class="side" aria-labelledby="composer-title">
+        <section class="side-panel">
+          <h2 id="composer-title">Yeni kutu</h2>
+          <form id="intent-form">
+            <label for="intent">Ne görmek istiyorsun?</label>
+            <textarea id="intent" name="intent" rows="4" maxlength="800" required placeholder="Final sınavım için geri sayım ekle…"></textarea>
+            <div class="form-actions">
+              <button class="primary" type="submit" id="suggest">Kutu öner</button>
+              <button class="secondary" type="button" id="cancel-edit" hidden>İptal</button>
+            </div>
+          </form>
+          <p id="composer-message" class="composer-message" role="status"></p>
+          <div id="examples" class="examples">
+            <span>Örnek istekler</span>
+            <button type="button">Alışveriş listesi oluştur: kahve, süt, yumurta</button>
+            <button type="button">Bir not ekle: proje fikrini cuma günü gözden geçir</button>
+            <button type="button">İstanbul için bir saat ekle</button>
+          </div>
+        </section>
+
+        <section class="preview-panel" id="preview-panel" aria-labelledby="preview-title" hidden>
+          <span class="preview-label">Önizleme</span>
+          <div id="preview-card"></div>
+          <h2 id="preview-title">Saklayayım mı?</h2>
+          <div class="form-actions">
+            <button type="button" id="accept" class="primary">Evet, sabitle</button>
+            <button type="button" id="reject" class="secondary">Hayır</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="delete-dialog">
+    <form method="dialog">
+      <h2>Kutu silinsin mi?</h2>
+      <p id="delete-description"></p>
+      <div class="form-actions">
+        <button class="secondary" value="cancel" autofocus>Vazgeç</button>
+        <button class="danger" value="delete">Sil</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
